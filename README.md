@@ -1,136 +1,117 @@
-**GPR Data Reconstruction using U-Net++**
+# GPR-U-Net-Reconstruction
 
+Python code and sample data for reconstructing incomplete Ground-Penetrating 
+Radar (GPR) B-scan data using a multi-scale U-Net++ deep learning framework.
 
+---
 
-**Overview**
+## Associated Publication
 
-This repository contains Python scripts and sample data for reconstructing incomplete Ground-Penetrating Radar (GPR) data using a multi-scale U-Net++ deep learning framework. The framework leverages nested encoder-decoder structures with dense skip connections and squeeze-and-excitation (SE) attention modules to recover missing traces, preserve structural continuity, and maintain spectral fidelity.
+Iqbal, I., Xiong, B., Zhang, J., and Arshad, M. (2025). Deep Learning-Based 
+Reconstruction of Incomplete Ground-Penetrating Radar Data Using a Multi-Scale 
+U-Net++ Framework. *Computers & Geosciences*.
 
+---
 
+## Overview
 
-Included scripts generate publication-quality figures for the schematic framework, network architecture, F-K spectra, and waveform comparisons. The repository supports reproducibility of figures and results reported in the manuscript.
+Incomplete GPR data acquisition — caused by surface obstructions, antenna 
+dropout, or irregular sampling — introduces artifacts that degrade subsurface 
+imaging quality. This repository provides the full Python implementation of a 
+U-Net++ based deep learning framework designed to reconstruct missing GPR traces 
+while preserving both spatial coherence and spectral integrity of the subsurface 
+signal. The framework is evaluated against curvelet-domain POCS and standard 
+U-Net baselines on both synthetic and field-measured GPR datasets.
 
+---
 
+## Requirements
 
-\---
+- Python 3.x
+- NumPy
+- Matplotlib
+- SciPy
+- PyTorch
 
+Install all dependencies with:
+pip install numpy matplotlib scipy torch
+---
 
-
-&#x20;**Repository Structure**
-
-
-
-GPR-UNetpp-Reconstruction/
-
-├── scripts/
-
-│   ├── generate\_figure.py
-
-│   ├── unetpp\_architecture.py
-
-│   ├── fk\_spectra\_comparison.py
-
-│   ├── waveform\_comparison.py
-
-├── data/
-
-│   ├── gpr\_sample.npy
-
-├── README.md
-
-
-
-\---
-
-&#x20;**Scripts**
-
-
+## Repository Contents
 
 | Script | Description |
-
 |--------|-------------|
+| `gpr_data_and_training.py` | Synthetic GPR data generation, corruption simulation, and training loss visualization — **use this for quick test** |
+| `gpr_unetpp_architecture.py` | U-Net++ model architecture definition with nested encoder-decoder and dense skip connections |
+| `gpr_unetpp_gpr.py` | U-Net++ training and reconstruction pipeline |
+| `gpr_reconstruction_comparison.py` | Visual comparison of POCS, U-Net, and U-Net++ reconstructions |
+| `gpr_training_metrics_comparison.py` | Quantitative metrics comparison (MAE, SNR, PSNR) |
+| `fk_spectra_comparison.py` | Frequency-wavenumber (F-K) spectral analysis and comparison |
+| `gpr_waveform_comparison.py` | Single-trace waveform comparison across reconstruction methods |
+| `generate_figure.py` | Publication-quality figure generation for all results |
 
-| generate\_figure.py | Creates high-quality schematic of U-Net++ reconstruction pipeline (raw GPR → missing traces → network → reconstructed output). |
+---
 
-| unetpp\_architecture.py | Generates vector-style diagram of the U-Net++ network architecture with dense skip connections and multi-scale feature fusion. |
+## Quick Test (No Dataset Required)
 
-| fk\_spectra\_comparison.py | Generates F-K spectral comparison of original, POCS, U-Net, and U-Net++ reconstructed data. |
+To verify your installation and run a standalone example without any 
+external data files, run:
+python gpr_data_and_training.py
+This script will:
+- Generate a synthetic multi-layer GPR B-scan using a Ricker wavelet 
+  at 300 MHz center frequency
+- Simulate realistic data corruption with 30% randomly missing traces 
+  and three continuous gaps at lateral positions 0.10 m, 0.25 m, and 0.38 m
+- Plot and save the training and validation loss curves over 100 epochs
 
-| waveform\_comparison.py | Produces single-trace waveform comparison at a specified lateral position, highlighting reconstruction differences. |
+Output figure is automatically saved as `gpr_data_and_training.png` 
+in the working directory.
 
+---
 
+## Field Dataset
 
-> Note: All scripts include placeholder synthetic data. Replace with real `.npy` GPR files to reproduce field data figures.
+The field GPR dataset used in this study was acquired at a shallow karst 
+test site in Guilin, China, using a MALA ProEx GPR system with a shielded 
+250 MHz Rough Terrain Antenna (RTA).
 
+The dataset is openly available on Zenodo:
 
+**https://doi.org/10.5281/zenodo.19538356**
 
-\---
+Download the dataset and place the data files in a folder named `data/` 
+in the root of this repository before running the full reconstruction scripts.
 
-&#x20;**Data**
+---
 
+## Hardware Used
 
+- Dell Precision T7920 Workstation
+- Dual Intel Xeon Gold 6226R processors (16 cores each)
+- 128 GB RAM
+- AMD Radeon Pro W6800 GPU (48 GB)
 
-\- `gpr\_sample.npy` contains a representative subset of field GPR data for demonstration.  
+---
 
-\- The full dataset is hosted on Google Drive:
+## Contact
 
+**Dr. Ibrar Iqbal**  
+Associate Professor, Guilin University of Technology  
+Email: ibrariqbal@glut.edu.cn
 
+---
 
-\[Full GPR Dataset](https://drive.google.com/drive/folders/1h7C9bUA0-cuOS4IvmYNMXKFRokqKTGNW)
+## License
 
+This code is released openly for academic and research use.  
+Third-party use is permitted with appropriate citation of the associated publication.
 
+---
 
-\- To use the full dataset, download and place it in a folder such as `data/full/`, then update the paths in scripts accordingly.
+## Citation
 
+If you use this code or dataset in your research, please cite:
 
-
-\---
-
-&#x20;**Requirements**
-
-
-
-\- Python 3.8 or higher  
-
-\- Required packages:
-
-
-
-```bash
-
-pip install numpy matplotlib
-
-Usage
-
-
-
-Run scripts directly from the scripts/ folder:
-
-python generate\_figure.py
-
-python unetpp\_architecture.py
-
-python fk\_spectra\_comparison.py
-
-python waveform\_comparison.py
-
-Citation / Acknowledgment
-
-
-
-If you use this code or data, please cite:
-
-
-
-Ibrar et al., “A Multi-Scale Deep Learning Framework for Inverse Reconstruction under Incomplete Sampling: Application to Ground-Penetrating Radar,” Catena, 2026.
-
-**Notes for Reproducibility**
-
-Figures are high-resolution (300 DPI), suitable for journal submission.
-
-Sample data is minimal for GitHub; full dataset is on Google Drive.
-
-Scripts include clear comments and instructions for replacing data.
-
-Framework is generalizable to other computational imaging applications with incomplete measurements.
-
+Iqbal, I., Xiong, B., Zhang, J., and Arshad, M. (2025). Deep Learning-Based 
+Reconstruction of Incomplete Ground-Penetrating Radar Data Using a Multi-Scale 
+U-Net++ Framework.
